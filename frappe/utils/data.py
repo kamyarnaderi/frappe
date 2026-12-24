@@ -1475,17 +1475,9 @@ def fmt_money(
 
 	amount = "%.*f" % (precision, round(flt(amount), precision))
 
-	if amount.find(".") == -1:
-		decimals = ""
-	else:
-		decimals = amount.split(".")[1]
-
+	minus = "-" if flt(amount) < 0 else ""
+	amount, _separator, decimals = amount.removeprefix("-").partition(".")
 	parts = []
-	minus = ""
-	if flt(amount) < 0:
-		minus = "-"
-
-	amount = cstr(abs(flt(amount))).split(".", 1)[0]
 
 	if len(amount) > 3:
 		parts.append(amount[-3:])

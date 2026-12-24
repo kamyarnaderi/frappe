@@ -110,6 +110,12 @@ class TestFmtMoney(IntegrationTestCase):
 		self.assertEqual(fmt_money(1000.456), "1.000,456")
 		frappe.db.set_default("currency_precision", "")
 
+	def test_grouping_keeps_fixed_point_digits(self):
+		self.assertEqual(fmt_money(0.00001, precision=5, format="#,###.##"), "0.00001")
+		self.assertEqual(fmt_money(-0.00001, precision=5, format="#.###,##"), "-0,00001")
+		self.assertEqual(fmt_money(10**16, precision=2, format="#,###.##"), "10,000,000,000,000,000.00")
+		self.assertEqual(fmt_money(-0.001, precision=2, format="#,###.##"), "0.00")
+
 	def test_custom_fmt_money_format(self):
 		self.assertEqual(fmt_money(100000, format="#,###.##"), "100,000.00")
 		self.assertEqual(fmt_money(None, format="#,###.##"), "0.00")
